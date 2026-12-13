@@ -57,6 +57,12 @@ END SLIDE
 
 During presentation, previews are read-only. Linked pages can expose other notebook content on screen. Use a separate teaching notebook if you keep confidential notes or solutions.
 
+## Project author
+
+[Padmakumar R. Rao](https://github.com/Blackpawn73) develops ZimTeaching as an independent open-source project. His [research at TU Delft](https://research.tudelft.nl/en/persons/p-ramachandra-rao/) focuses on image sensors and semiconductor detectors.
+
+If you use ZimTeaching in a course or publication, you can [cite the software](CITATION.cff).
+
 ## Development and feedback
 
 [Build and test instructions](CONTRIBUTING.md) cover local checks, packaging and releases. Include the Zim version, OS, enabled plugins, steps and expected result in a bug report. Remove names and notebook contents from screenshots or logs before sharing.

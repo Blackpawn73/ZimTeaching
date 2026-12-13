@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use ZimTeaching in your research or teaching, please cite this software."
+type: software
+title: "Zim Teaching Plugins: HoverEdit, ZimFold and ZimSlides"
+authors:
+  - family-names: Rao
+    given-names: "Padmakumar R."
+    website: https://research.tudelft.nl/en/persons/p-ramachandra-rao/
+repository-code: https://github.com/Blackpawn73/ZimTeaching
+url: https://github.com/Blackpawn73/ZimTeaching/releases/tag/v0.1.0-beta.1
+version: "0.1.0-beta.1"
+date-released: "2026-12-14"
+license: GPL-2.0-or-later
