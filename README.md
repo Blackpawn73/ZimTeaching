@@ -57,9 +57,13 @@ END SLIDE
 
 During presentation, previews are read-only. Linked pages can expose other notebook content on screen. Use a separate teaching notebook if you keep confidential notes or solutions.
 
-## Project author
+## Authorship and AI disclosure
 
-[Padmakumar R. Rao](https://github.com/Blackpawn73) develops ZimTeaching as an independent open-source project. His [research at TU Delft](https://research.tudelft.nl/en/persons/p-ramachandra-rao/) focuses on image sensors and semiconductor detectors.
+**Project creator and maintainer** — [Padmakumar R. Rao](https://github.com/Blackpawn73)
+
+Rao conceived ZimTeaching as an independent open-source project for interactive scientific teaching and knowledge management. He defined the requirements, guided design decisions, tested the plugins in Zim and reported bugs that shaped subsequent revisions. His [research at TU Delft](https://research.tudelft.nl/en/persons/p-ramachandra-rao/) focuses on image sensors and semiconductor detectors.
+
+**AI contribution** — OpenAI’s ChatGPT (Codex) wrote much of the plugin code, helped design the software architecture, diagnosed and fixed bugs, wrote and ran automated tests, and drafted documentation. Rao directed this iterative work and takes responsibility for the published software.
 
 If you use ZimTeaching in a course or publication, you can [cite the software](CITATION.cff).
 
