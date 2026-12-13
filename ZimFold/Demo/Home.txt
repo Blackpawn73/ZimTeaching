@@ -1,0 +1,39 @@
+Content-Type: text/x-zim-wiki
+Wiki-Format: zim 0.6
+
+====== Image sensors ======
+Click an arrow to fold a section. Try folding **Shot noise** before folding **Noise sources**.
+
+===== Pixel architecture =====
+Light creates charge in the photodiode. The transfer gate moves charge to the sense node.
+
+==== Pinned photodiode ====
+* Integrate photoelectrons
+* Transfer charge to the floating diffusion
+* Sample the signal
+
+===== Noise sources =====
+Which source dominates depends on the light level and exposure time.
+
+==== Shot noise ====
+For independent photon arrivals, the standard deviation is the square root of the mean electron count.
+
+=== Worked example ===
+At 10,000 electrons, shot noise is 100 electrons RMS.
+[ ] Compare with a 100-electron signal.
+[ ] Check the measured conversion gain.
+
+==== Read noise ====
+Measure the temporal spread of many short dark frames.
+See also [[Measurement Plan]].
+
+===== Dynamic range =====
+Compare the saturation signal and the read noise using the same units.
+
+| Signal | RMS noise |
+|:-------|----------:|
+| 100    | 10        |
+| 10000  | 100       |
+
+===== Lab notebook =====
+Use **View → Collapse All Sections** for a quick outline.

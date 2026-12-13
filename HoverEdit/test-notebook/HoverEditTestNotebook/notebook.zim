@@ -1,0 +1,14 @@
+[Notebook]
+version=0.6
+name=HoverEdit Test Notebook
+interwiki=
+home=Home
+icon=
+document_root=
+shared=True
+endofline=unix
+disable_trash=False
+profile=
+default_file_format=zim-wiki
+default_file_extension=.txt
+default_page_template=Default

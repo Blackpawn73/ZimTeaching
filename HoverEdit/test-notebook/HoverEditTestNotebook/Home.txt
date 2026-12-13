@@ -1,0 +1,36 @@
+Content-Type: text/x-zim-wiki
+Wiki-Format: zim 0.6
+Creation-Date: 2026-12-12T09:00:00+01:00
+
+====== Home ======
+
+Disposable notebook for testing the **HoverEdit** plugin. It is safe to
+edit, break and delete everything in here.
+
+===== Links to hover =====
+* Plain link: [[Research]]
+* Link with custom label: [[Research:Image Sensors|my favourite sensor page]]
+* Absolute link: [[:Research:Fano Noise]]
+* Child page of Research via relative link from there: see [[Research]]
+* Deep link: [[Research:Image Sensors:Readout Chain]]
+* Link with anchor: [[Research:Semiconductor Physics#bandgap|band gap section]]
+* Missing page (must NOT be created by hovering): [[Research:Dark Current]]
+* Another missing page: [[Nowhere At All]]
+* Self reference: [[Home]]
+* Anchor on this page: [[#external]]
+* Circular pair: [[Circular:Alpha]] and [[Circular:Beta]]
+* Big page (lazy loading test): [[Large Page]]
+* Medium page: [[Medium Page]]
+* Unicode page: [[Unicode Ünïcødé]]
+* Formatting test page: [[Formatting]]
+* Read-only test page (make the file read-only yourself): [[ReadOnly Test]]
+
+===== External links (must be ignored) =====
+{{id: external}}
+* Web: https://zim-wiki.org
+* Explicit web link: [[https://github.com/zim-desktop-wiki/zim-desktop-wiki|Zim on GitHub]]
+* E-mail: mailto:someone@example.org and someone@example.org
+* File link: [[file:///tmp/example.txt]]
+* Relative file link: [[./notes.pdf]]
+* Interwiki link: [[wp?Fano factor]]
+* Plain text file at a page location: [[Not A Wiki Page]]

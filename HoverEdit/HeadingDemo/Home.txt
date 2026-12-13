@@ -1,0 +1,19 @@
+Content-Type: text/x-zim-wiki
+Wiki-Format: zim 0.6
+
+====== Detector notes ======
+**Chapter 3**   ·   Image sensors
+
+===== Photon statistics =====
+↳ [[Noise Physics#shot-noise|Shot noise]]
+
+===== Signal chain =====
+↳ [[Noise Physics#noise-floor|Noise floor]]
+
+===== Try inline editing =====
+Click **Edit** beside Shot noise. Add a sentence and press **Ctrl+S**. Use the curved arrow to undo that save.
+
+===== Try another reference =====
+Press **Ctrl+Shift+H**, type **band gap**, select a heading and press **Ctrl+Enter**.
+
+Open [[Stable blocks]] to try persistent references to a heading, a paragraph and a list item.

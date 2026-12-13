@@ -1,0 +1,9 @@
+Content-Type: text/x-zim-wiki
+Wiki-Format: zim 0.6
+Creation-Date: 2026-12-12T09:00:00+01:00
+
+====== ReadOnly Test ======
+
+Make this file read-only (chmod a-w ReadOnly_Test.txt, or Properties >
+Read-only on Windows), then hover a link to it. The preview must not be
+editable.

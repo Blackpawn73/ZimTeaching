@@ -1,0 +1,16 @@
+Content-Type: text/x-zim-wiki
+Wiki-Format: zim 0.6
+
+====== Lab record ======
+===== Exposure model {{id: he-8b3079af52014afd}} =====
+For a **Poisson** signal with a mean of //N// electrons, the RMS shot noise is √N electrons.
+At 400 electrons, the shot-noise-limited SNR is **20**.
+
+===== Measurements =====
+The measured read noise is **3 electrons RMS** at the selected gain. {{id: he-76dd4fa627b141ac}}
+This sentence is outside the marked paragraph.
+
+===== Calibration =====
+* Set the integration time.
+* Acquire **32 dark frames** at the same sensor temperature. {{id: he-c01e382ecf0045b7}}
+* Estimate the temporal standard deviation for each pixel.

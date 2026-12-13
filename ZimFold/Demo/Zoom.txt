@@ -1,0 +1,39 @@
+Content-Type: text/x-zim-wiki
+Wiki-Format: zim 0.6
+
+====== Image sensors ======
+Ctrl+click the blue arrow beside **Shot noise**. Follow the breadcrumb trail back to **Noise sources**.
+
+===== Pixel architecture =====
+Describe charge collection and charge transfer.
+
+===== Noise sources =====
+Compare signal-dependent noise with the read noise floor.
+
+==== Shot noise ====
+For independent photon arrivals with a Poisson distribution, the variance in the electron count equals its mean.
+
+=== Worked example ===
+A mean signal of **10,000 electrons** has a shot noise of **100 electrons RMS**. The shot-noise-limited signal-to-noise ratio is 100.
+
+| Mean signal (electrons) | RMS noise (electrons) | SNR |
+|:------------------------|----------------------:|----:|
+| 100                     | 10                    | 10  |
+| 10000                   | 100                   | 100 |
+
+=== Measurement plan ===
+[ ] Prepare the data
+	[*] Fix the exposure time
+	[ ] Record the sensor temperature
+[ ] Measure the variance
+	[ ] Capture pairs of flat-field frames
+	[ ] Divide the variance of the difference by two
+[ ] Compare with the prediction
+
+See [[Measurement Plan]] for the acquisition checklist.
+
+==== Read noise ====
+Estimate the temporal noise from a stack of short dark exposures.
+
+===== Dynamic range =====
+Compare saturation and read noise in the same units.

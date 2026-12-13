@@ -1,0 +1,52 @@
+Content-Type: text/x-zim-wiki
+Wiki-Format: zim 0.6
+
+====== Imaging sensors ======
+Start at the top and press Shift+F5. Press T to choose a slide, R to return, and O for the outline.
+
+BEGIN TITLE SLIDE: Counting photons
+SUBTITLE: What sets the noise floor?
+AUTHOR: Example lecturer
+{{./counts.png?width=410}}
+FOOTNOTE: Simulated photon counts from a point source. Each square represents one pixel.
+END SLIDE
+
+BEGIN SLIDE: A pixel in the dark
+SUBTITLE: Two independent sources of noise
+HEADING: Light arriving at the pixel
+SUBHEADING: Shot noise
+The RMS [[Noise Physics#shot-noise|shot noise]] grows as the square root of the mean signal.
+HEADING: Reading out the pixel
+Assume a constant [[Noise Physics#read-noise|read noise]] of **3 electrons RMS**.
+FOOTNOTE: Poisson arrivals and negligible dark current.
+PAUSE
+SUBHEADING: Where do they meet?
+At **9 electrons** of mean signal, the two noise terms are equal.
+FOOTNOTE: Combined RMS noise at crossover ≈ 4.24 electrons.
+END SLIDE
+
+BEGIN SLIDE: Four times the exposure
+HEADING: Make a prediction
+A pixel collects 100 electrons on average. What happens to the signal-to-noise ratio when the exposure time quadruples?
+PAUSE
+HEADING: Check the result
+* At 100 electrons the shot-noise-limited SNR is **10**.
+* At 400 electrons the shot-noise-limited SNR is **20**.
+FOOTNOTE: Constant photon flux and negligible read noise. The pixel remains below saturation.
+END SLIDE
+
+BEGIN SLIDE: Which pixel would you choose?
+Both pixels collect **25 electrons** during one exposure.
+* Pixel A has 1 electron RMS of read noise.
+* Pixel B has 5 electrons RMS of read noise.
+PAUSE
+**Pixel A.** Independent noise [[Statistics#variance|variances add]], giving an SNR of 4.90 for A and 3.54 for B.
+END SLIDE
+
+BEGIN CLOSING SLIDE: Thank you
+SUBTITLE: Questions and discussion
+What would change if the illumination fluctuated?
+FOOTNOTE: Imaging sensors  /  Photon statistics
+END SLIDE
+
+See [[Figures]] for six layouts with scientific plots.

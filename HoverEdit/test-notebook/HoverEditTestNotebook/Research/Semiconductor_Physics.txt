@@ -1,0 +1,18 @@
+Content-Type: text/x-zim-wiki
+Wiki-Format: zim 0.6
+Creation-Date: 2026-12-12T09:00:00+01:00
+
+====== Semiconductor Physics ======
+
+Some background for [[Image Sensors]].
+
+===== Band gap =====
+{{id: bandgap}}
+Silicon: ''E_g ≈ 1.12 eV'' at 300 K. Germanium: ''0.66 eV''. GaAs: ''1.42 eV''.
+
+Varshni: ''E_g(T) = E_g(0) − αT² / (T + β)''
+
+===== Mobility =====
+Electrons: ~1400 cm²/(V·s), holes: ~450 cm²/(V·s).
+
+Back to [[Fano Noise]].

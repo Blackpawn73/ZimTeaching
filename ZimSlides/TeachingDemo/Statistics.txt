@@ -1,0 +1,10 @@
+Content-Type: text/x-zim-wiki
+Wiki-Format: zim 0.6
+
+====== Statistics ======
+===== Variance =====
+For independent fluctuations, the covariance is zero.
+
+**Var(X + Y) = Var(X) + Var(Y)**
+
+For a Poisson signal plus read noise, the total variance is **N + r²**.

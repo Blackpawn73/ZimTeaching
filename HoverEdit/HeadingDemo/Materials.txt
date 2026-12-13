@@ -1,0 +1,8 @@
+Content-Type: text/x-zim-wiki
+Wiki-Format: zim 0.6
+
+====== Materials ======
+===== Band gap =====
+Silicon has a band gap of approximately 1.12 eV at room temperature.
+===== Absorption =====
+Absorption depth depends on wavelength.

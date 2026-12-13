@@ -1,0 +1,25 @@
+Content-Type: text/x-zim-wiki
+Wiki-Format: zim 0.6
+
+====== Radiation detectors ======
+Place the cursor here and press Shift+F5 with ZimFold enabled. Press O to show the outline, then click a blue arrow. Use Space to reveal the answer.
+
+BEGIN SLIDE: Which noise source dominates?
+===== Photon arrivals =====
+The RMS [[Noise Physics#shot-noise|shot noise]] grows as the square root of the mean signal.
+* Compare two exposures
+	* 100 electrons give 10 electrons RMS.
+	* 400 electrons give 20 electrons RMS.
+===== Readout electronics =====
+Assume a constant [[Noise Physics#read-noise|read noise]] of **3 electrons RMS**.
+PAUSE
+===== Crossover =====
+The two noise terms are equal when the signal reaches **9 electrons**.
+END SLIDE
+
+BEGIN SLIDE: A closer look
+===== Counting statistics =====
+↳ [[Noise Physics#shot-noise|Shot noise]]
+===== Discussion =====
+What happens to the signal-to-noise ratio when the exposure increases fourfold?
+END SLIDE

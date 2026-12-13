@@ -1,0 +1,55 @@
+Content-Type: text/x-zim-wiki
+Wiki-Format: zim 0.6
+
+====== Radiation detectors ======
+Start with Shift+F5. Hover over the underlined concepts.
+The next slide asks for a prediction before the answer is revealed.
+
+BEGIN SLIDE: How noisy is a perfect detector?
+A pixel collects **100 electrons on average** under steady illumination.
+
+Would every exposure produce the same signal? Consider [[Noise Physics#shot-noise|shot noise]].
+PAUSE
+**No.** Independent photon arrivals give an RMS fluctuation of **10 electrons**, even with perfect electronics.
+END SLIDE
+
+Teaching cue — ask the class to predict what happens at four times the exposure.
+
+BEGIN SLIDE: Four times the light
+For Poisson counting with negligible read noise, the standard deviation and the signal-to-noise ratio both scale as √N.
+
+{{./equation.png?type=equation}}
+
+* At 100 electrons, the shot-noise-limited SNR is **10**.
+PAUSE
+* At 400 electrons, the SNR is **20**.
+
+Quadrupling the signal doubles the SNR.
+END SLIDE
+
+BEGIN SLIDE: Where does read noise matter?
+With **3 electrons RMS** of [[Noise Physics#read-noise|read noise]], the two noise contributions are equal at **9 electrons** of mean signal.
+
+{{./noise.png?width=600}}
+END SLIDE
+
+BEGIN SLIDE: Which pixel would you choose?
+Both pixels collect **25 electrons** during one exposure.
+
+* Pixel A has 1 electron RMS of read noise.
+* Pixel B has 5 electrons RMS of read noise.
+
+Which has the higher SNR? Use the [[Noise Physics#noise-floor|noise model]] to check.
+PAUSE
+**Pixel A.** Independent noise variances add. The SNR is 25/√26 ≈ **4.90** for A and 25/√50 ≈ **3.54** for B.
+END SLIDE
+
+BEGIN SLIDE: What would you measure in the lab?
+* Record repeated dark frames at a fixed temperature and gain.
+* Vary illumination and measure temporal variance at each level.
+* Compare the result with the [[Noise Physics#shot-noise|Poisson prediction]].
+
+**Discussion**   What changes if the illumination itself fluctuates?
+END SLIDE
+
+Open [[Outline]] for a separate exercise with collapsible headings and lists.

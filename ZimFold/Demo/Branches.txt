@@ -1,0 +1,29 @@
+Content-Type: text/x-zim-wiki
+Wiki-Format: zim 0.6
+
+====== Branches ======
+Try moving **Mathematics** above **General Notes**. Its children should follow.
+
+===== Topics =====
+A. [[General Notes]]
+B. [[Mathematics]]
+	1. Algebra
+	2. Calculus
+C. [[Physics]]
+	1. Particle physics
+	2. Quantum mechanics
+
+===== Workflow =====
+1. Prepare
+	a. Stabilize temperature
+	b. Fix exposure
+2. Measure
+	a. Acquire **dark frames**
+	b. Acquire [[Lists|flat fields]]
+3. Analyse
+
+===== Follow-up =====
+[ ] Review results
+	[*] Check calibration
+	[ ] Document findings
+[ ] Archive

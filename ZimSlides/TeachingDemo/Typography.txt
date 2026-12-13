@@ -1,0 +1,35 @@
+Content-Type: text/x-zim-wiki
+Wiki-Format: zim 0.6
+
+====== Imaging sensors ======
+Start with Shift+F5. Click a heading arrow to discuss one source of noise. Press O to expand all, Space to reveal the calculation, then Left to return. The second slide starts folded in both columns.
+
+SCHEME: Grey
+HEADING FONT: Serif, 34
+SUBTITLE FONT: Sans, 20
+BODY FONT: Sans, 22
+OUTLINE: Collapsed
+
+BEGIN SLIDE: What limits a pixel in low light?
+SUBTITLE: Compare two noise sources at a mean signal of 9 electrons.
+HEADING: Photon arrivals
+For Poisson arrivals, the RMS [[Noise Physics#shot-noise|shot noise]] is the square root of the mean count.
+HEADING: Readout electronics
+Assume a fixed [[Noise Physics#read-noise|read noise]] of **3 electrons RMS**.
+PAUSE
+HEADING: The combined noise
+Both contributions are 3 electrons RMS. Adding independent variances gives √18 ≈ **4.24 electrons RMS**.
+FOOTNOTE: Assume negligible dark current and independent noise sources.
+END SLIDE
+
+BEGIN SLIDE: Which change helps more?
+SUBTITLE: Predict what happens to the signal-to-noise ratio.
+HEADING: Longer exposure
+Four times the exposure gives 36 electrons of signal. Total noise rises to √45 electrons RMS.
+The signal-to-noise ratio rises from 2.12 to **5.37**.
+COLUMN
+HEADING: Quieter readout
+Halving the read noise leaves 9 electrons of signal. Total noise falls to √11.25 electrons RMS.
+The signal-to-noise ratio rises from 2.12 to **2.68**.
+FOOTNOTE: Assume the scene is static and the pixel stays below saturation.
+END SLIDE

@@ -1,0 +1,12 @@
+Content-Type: text/x-zim-wiki
+Wiki-Format: zim 0.6
+Creation-Date: 2026-12-12T09:00:00+01:00
+
+====== Readout Chain ======
+
+Child page of [[Research:Image Sensors]].
+
+Pixel -> source follower -> column amplifier -> ADC.
+
+Correlated double sampling removes kTC noise: //V// = //V//_signal - //V//_reset.
+See also [[Research:Fano Noise]].

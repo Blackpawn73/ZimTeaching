@@ -1,0 +1,15 @@
+Content-Type: text/x-zim-wiki
+Wiki-Format: zim 0.6
+
+====== Stable references ======
+Three excerpts from [[Lab record]]. Each follows a native Zim anchor.
+
+↳ [[Lab record#he-8b3079af52014afd|Exposure model]]
+
+↳ [[Lab record#he-76dd4fa627b141ac|Reference measurement]]
+
+↳ [[Lab record#he-c01e382ecf0045b7|Calibration step]]
+
+===== Try it =====
+In [[Lab record]], rename the heading and keep its ¶ marker. Save and return here.
+Use **Ctrl+Shift+H** and type **@@** to browse the marked blocks.

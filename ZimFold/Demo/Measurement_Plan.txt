@@ -1,0 +1,13 @@
+Content-Type: text/x-zim-wiki
+Wiki-Format: zim 0.6
+
+====== Measurement plan ======
+
+===== Dark frames =====
+[ ] Set a short integration time.
+[ ] Capture 100 frames.
+
+===== Flat fields =====
+[ ] Sweep the illumination.
+[ ] Plot variance against mean.
+Return to [[Home]].

@@ -1,0 +1,44 @@
+name: Publish plugin collection
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [VERSION]
+permissions:
+  contents: read
+concurrency:
+  group: plugin-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'Blackpawn73/ZimTeaching' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - run: python3 tools/check.py
+      - run: python3 tools/build.py
+      - run: cd dist && sha256sum --check SHA256SUMS.txt
+      - name: Create a new GitHub prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="v$(cat VERSION)"
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "This release already exists. Existing files will be left intact."
+            exit 1
+          fi
+          existing=$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/$tag" --jq '.[].ref')
+          if grep -Fqx "refs/tags/$tag" <<<"$existing"; then
+            echo "This tag already exists. Review it before publishing."
+            exit 1
+          fi
+          gh release create "$tag" dist/*.zip dist/SHA256SUMS.txt \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
+            --title "Zim Teaching Plugins $tag" --notes-file RELEASE.md

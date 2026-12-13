@@ -1,0 +1,18 @@
+Content-Type: text/x-zim-wiki
+Wiki-Format: zim 0.6
+
+====== Noise Physics ======
+The examples assume Poisson counting statistics and independent read noise.
+
+===== Shot noise =====
+**Photon arrivals** follow a //Poisson distribution// in this model.
+{{./equation.png?type=equation}}
+At a mean signal of **100 electrons**, the RMS shot noise is __10 electrons__.
+
+===== Noise floor =====
+The read noise is **3 electrons RMS**. The two noise contributions are equal at N = 9.
+{{./noise.png?width=470}}
+The transition to the shot-noise limit is gradual.
+
+===== Read noise =====
+Use a series of short dark exposures to measure the temporal noise.

@@ -1,0 +1,65 @@
+Content-Type: text/x-zim-wiki
+Wiki-Format: zim 0.6
+
+====== Imaging sensors ======
+Start with Shift+F5. The six slides show the six available figure layouts.
+
+BEGIN SLIDE: What changes with exposure time?
+{{./short.png?width=410}}
+CAPTION: Short exposure   /   25 electrons per pixel on average
+COLUMN
+{{./long.png?width=410}}
+CAPTION: Four times longer   /   100 electrons per pixel on average
+PAUSE
+ROW
+HEADING: Why do the stripes look cleaner?
+Four times as many electrons produce twice the RMS [[Noise Physics#shot-noise|shot noise]]. The **relative noise falls from 20% to 10%** at the mean signal.
+FOOTNOTE: Simulated Poisson counts. Both images use the same scale after division by exposure time.
+END SLIDE
+
+BEGIN SLIDE: The noise crossover
+{{./wide.png?width=650}}
+ROW
+HEADING: Below 9 electrons
+The fixed [[Noise Physics#read-noise|read noise]] of 3 electrons RMS dominates.
+COLUMN
+HEADING: Above 9 electrons
+The [[Noise Physics#shot-noise|shot noise]] exceeds 3 electrons RMS and grows with the square root of the signal.
+FOOTNOTE: Independent noise terms add in variance.
+END SLIDE
+
+BEGIN SLIDE: From an image to a line profile
+{{./short.png?width=410}}
+CAPTION: Short exposure
+COLUMN
+{{./long.png?width=410}}
+CAPTION: Four times the exposure
+ROW
+{{./short-line.png?width=410}}
+CAPTION: Row 38   /   short exposure
+COLUMN
+{{./long-line.png?width=410}}
+CAPTION: Row 38   /   longer exposure
+FOOTNOTE: Pixel index on the horizontal axis. Counts are normalized by exposure time. The dark curve is the expected signal.
+END SLIDE
+
+BEGIN SLIDE: Which noise source dominates?
+{{./noise.png?width=620}}
+FOOTNOTE: The orange point marks equal shot noise and read noise at 9 electrons of mean signal.
+END SLIDE
+
+BEGIN SLIDE: One scene at two exposures
+{{./short.png?width=410}}
+CAPTION: Short exposure
+COLUMN
+{{./long.png?width=410}}
+CAPTION: Four times longer
+FOOTNOTE: Both simulated images are normalized by exposure time and displayed with the same color scale.
+END SLIDE
+
+BEGIN SLIDE: What happens at 9 electrons?
+{{./wide.png?width=650}}
+ROW
+HEADING: Combine the contributions
+The two noise terms each contribute 3 electrons RMS. Their [[Statistics#variance|variances add]], giving a total RMS noise of about **4.24 electrons**.
+END SLIDE

@@ -1,0 +1,15 @@
+Content-Type: text/x-zim-wiki
+Wiki-Format: zim 0.6
+Creation-Date: 2026-12-12T09:00:00+01:00
+
+====== Unicode Ünïcødé ======
+
+* Greek: α β γ δ ε σ² ⟨N⟩ ∑ ∫ √
+* CJK: 光子探测器 / 撮像素子
+* Arabic (RTL): كاشف الفوتون
+* Hebrew (RTL): גלאי פוטונים
+* Devanagari: फोटॉन डिटेक्टर
+* Emoji: 🔬 📷 ⚡
+* Combining: é (e + U+0301), Å (A + U+030A)
+
+Link back: [[Home]]

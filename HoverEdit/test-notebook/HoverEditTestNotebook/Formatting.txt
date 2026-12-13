@@ -1,0 +1,41 @@
+Content-Type: text/x-zim-wiki
+Wiki-Format: zim 0.6
+Creation-Date: 2026-12-12T09:00:00+01:00
+
+====== Formatting ======
+
+**bold**, //italic//, __highlight__, ~~strike~~, ''verbatim'', ^{super}, _{sub}
+
+===== Heading 2 =====
+==== Heading 3 ====
+=== Heading 4 ===
+
+* bullet 1
+	* nested bullet
+* bullet 2
+
+1. numbered one
+2. numbered two
+	a. nested letter
+
+[ ] open checkbox
+[*] checked
+[x] crossed
+[<] migrated back
+[>] migrated
+
+'''
+verbatim block
+  keeps   spacing
+'''
+
+Horizontal rule below:
+--------------------
+
+Image: {{./detector.png}}
+
+|A|B|C|
+|-|-|-|
+|1|2|3|
+
+Links: [[Research:Fano Noise|Fano]] and [[Home]].

@@ -1,0 +1,35 @@
+Content-Type: text/x-zim-wiki
+Wiki-Format: zim 0.6
+
+====== Detector experiments ======
+Click a blue arrow to fold a branch. Click a checkbox to change its status.
+
+===== Photon transfer =====
+* Camera setup
+	* Illumination
+		* Fix the exposure time
+		* Keep the source stable
+	* Sensor temperature
+* Acquisition
+	* Capture dark frames
+	* Capture flat fields
+* Review plots
+
+===== Lab checklist =====
+[ ] Calibrate the sensor
+	[*] Check the gain
+	[ ] Measure noise
+		[ ] Collect dark frames
+		[ ] Calculate the RMS
+[ ] Archive results
+
+===== Analysis =====
+1. Prepare data
+	a. Subtract the offset
+	b. Exclude hot pixels
+2. Fit the curve
+	a. Select the linear region
+	b. Estimate conversion gain
+3. Report results
+
+Return to [[Home]].

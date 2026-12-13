@@ -1,0 +1,30 @@
+Content-Type: text/x-zim-wiki
+Wiki-Format: zim 0.6
+Creation-Date: 2026-12-12T09:00:00+01:00
+
+====== Image Sensors ======
+
+{{id: overview}}
+CMOS and CCD image sensors convert photons into electrons. The number of
+electron-hole pairs created per absorbed photon fluctuates, see
+[[Fano Noise]] (floating sibling link) and [[Photon Detection]].
+
+* Readout details: [[+Readout Chain]]
+* Material background: [[:Research:Semiconductor Physics#bandgap|band gap]]
+* Self reference: [[Image Sensors]]
+* Anchor on this page: [[#overview]]
+* Up: [[Research]]
+
+===== Key figures =====
+|Parameter         |Typical value|Unit   |
+|:-----------------|------------:|:------|
+|Pixel pitch       |          1.4|µm     |
+|Full well         |         6000|e⁻     |
+|Read noise        |          1.2|e⁻ rms |
+|Quantum efficiency|           80|%      |
+
+===== Tasks =====
+[ ] Compare conversion gain of two pixel designs
+[*] Collect data sheets
+[x] Cancelled: buy new camera
+[>] Moved to next quarter: TDI mode

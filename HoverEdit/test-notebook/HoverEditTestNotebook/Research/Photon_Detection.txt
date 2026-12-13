@@ -1,0 +1,18 @@
+Content-Type: text/x-zim-wiki
+Wiki-Format: zim 0.6
+Creation-Date: 2026-12-12T09:00:00+01:00
+
+====== Photon Detection ======
+
+{{./detector.png?width=96}}
+
+Detection efficiency ''η = QE × FF'' (quantum efficiency × fill factor).
+
+|Wavelength (nm)|QE (%)|
+|:-------------:|-----:|
+|            400|    55|
+|            550|    80|
+|            850|    35|
+
+Open question: [[Research:Dark Current]] (this page does not exist).
+See [[Fano Noise]] and [[:Research:Image Sensors]].

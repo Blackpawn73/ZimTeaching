@@ -1,0 +1,23 @@
+Content-Type: text/x-zim-wiki
+Wiki-Format: zim 0.6
+Creation-Date: 2026-12-12T09:00:00+01:00
+
+====== Fano Noise ======
+
+The **Fano factor** //F// relates the variance of the number of created
+charge carriers //N// to its mean:
+
+''F = σ²_N / ⟨N⟩''
+
+For silicon, the pair creation energy is ''ε ≈ 3.65 eV'' and
+''F ≈ 0.115''. For a photon of energy //E//:
+
+* mean: ''⟨N⟩ = E / ε''
+* standard deviation: ''σ_N = √(F · E / ε)''
+
+Example: 5.9 keV (Mn K-α) → ⟨N⟩ ≈ 1616, σ ≈ 13.6 e⁻.
+
+Related: [[Image Sensors]], [[Photon Detection]], [[Semiconductor Physics#bandgap]].
+
+[ ] Check temperature dependence of ε
+[ ] Find recent Skipper-CCD measurements

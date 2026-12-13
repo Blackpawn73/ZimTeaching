@@ -1,0 +1,13 @@
+Content-Type: text/x-zim-wiki
+Wiki-Format: zim 0.6
+Creation-Date: 2026-12-12T09:00:00+01:00
+
+====== Research ======
+
+Index of research topics.
+
+* [[+Image Sensors]] (relative child link)
+* [[+Fano Noise]]
+* [[+Photon Detection]]
+* [[+Semiconductor Physics]]
+* Back to [[Home]]

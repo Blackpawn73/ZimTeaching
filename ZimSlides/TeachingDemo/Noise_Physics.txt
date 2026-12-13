@@ -1,0 +1,19 @@
+Content-Type: text/x-zim-wiki
+Wiki-Format: zim 0.6
+
+====== Noise Physics ======
+The examples assume Poisson counting statistics and independent read noise.
+
+===== Shot noise =====
+Photon counts follow a //Poisson distribution//.
+{{./equation.png?type=equation}}
+See also [[Statistics#variance|why variances add]].
+For **100 electrons**, RMS noise is __10 electrons__.
+
+===== Noise floor =====
+The read noise is **3 electrons RMS**. The two noise contributions are equal at N = 9.
+{{./noise.png?width=470}}
+For independent contributions, the total RMS noise is √(N + r²) electrons and SNR = N/√(N + r²).
+
+===== Read noise =====
+Use a series of short dark exposures to measure the temporal noise.
