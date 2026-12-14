@@ -29,7 +29,7 @@ def _local(root, folder, src):
     return path
 
 
-def _decode(path, fmt, width, height):
+def _decode(path, fmt, width, height, full=False):
     # Only feed the matching raster loader. Inspect the dimensions first.
     signatures = {'png': b'\x89PNG\r\n\x1a\n', 'jpeg': b'\xff\xd8\xff', 'gif': b'GIF8', 'bmp': b'BM'}
     with open(path, 'rb') as f:
@@ -41,7 +41,8 @@ def _decode(path, fmt, width, height):
     w, h = info[1:]
     if min(w, h) <= 0 or w*h > MAX_PIXELS or max(w,h) > 20000:
         return None
-    scale = min(1., (width or 540)/w, 540/w, (height or 140)/h, 140/h)
+    scale = (min(1., width/w, height/h) if full else
+             min(1., (width or 540)/w, 540/w, (height or 140)/h, 140/h))
     pix = GdkPixbuf.Pixbuf.new_from_file_at_scale(path, max(1,round(w*scale)),
                                                   max(1,round(h*scale)), True)
     return pix.apply_embedded_orientation() or pix

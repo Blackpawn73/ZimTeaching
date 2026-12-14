@@ -1,6 +1,80 @@
-# HoverEdit 0.9.5 for Zim Desktop Wiki
+# HoverEdit 0.11.3 for Zim Desktop Wiki · Public beta
 
 Hover over a link to edit one section of a linked page. The source remains a normal Zim notebook. The link picker works in the main editor and in writable popups. Stable block marking tested with Zim 0.76.3 and 0.77.2 and ZimFold 0.6.0 on Linux. Windows and Wayland remain unverified.
+
+[Download this release](https://github.com/Blackpawn73/ZimTeaching/releases/tag/v0.1.0-beta.2) · [Installation and optional preview tools](https://github.com/Blackpawn73/ZimTeaching/tree/v0.1.0-beta.2#installation) · [Try the demo](#try-the-lecturelab-notebook)
+
+## Web images and large articles in 0.11.3
+
+Hover over an article and choose **Fetch preview**. Text appears while pictures load. Use **‹** and **›** to browse up to three illustrations. Click a picture to expand it and its caption. Click again to reduce it, or use **Hide images** to focus on the text. Prepared pictures are also available in ZimSlides during the same session.
+
+For longer pages the reader uses the first 1 MiB of HTML and marks the result as an excerpt. Wikipedia previews prioritize article paragraphs over menus and language links. Some page layouts, tables and equations do not carry over. Use the header arrow to check the original article.
+
+## Page text and large PowerPoint slides in 0.11.2
+
+Click **Fetch preview** to read headings, paragraphs and lists directly in the popup. Scroll down for more. On public GitHub Discussions lists, select a topic to open that discussion in your browser. The preview uses static HTML up to 1 MiB and shows up to 80 text blocks or 24,000 characters, or up to 60 discussion titles. The site may supply only a summary. HoverEdit does not run JavaScript or sign in. The header arrow opens the original page.
+
+HoverEdit reads PowerPoint XML in 64 KiB chunks. A single XML part larger than 8 MiB no longer prevents preview. The overall deck limits below still apply.
+
+## PowerPoint link fix in 0.11.1
+
+PPTX links can point to local files outside the notebook, including `~\Documents\lecture.pptx`, `~\Desktop\lesson.pptx`, a locally synced OneDrive folder, `D:\Course Files\lecture.pptx`, or a local `file:///C:/Course%20Files/lecture.pptx` URI. Append `#slide=2` to preview a particular slide. Select **Preview this file** once per trusted deck in the notebook session. Use a file that is available locally. UNC shares and web-based PowerPoint viewers are excluded from local conversion. Plain page names such as `lecture.pptx` still refer to a Zim page. For an attachment, use `./lecture.pptx`.
+
+**Tools → Prepare presentation** displays the loaded plugin version, detected LibreOffice and Poppler executables, and any hover preferences that prevent a normal hover. The PPTX row should show **Approval required** before you select it. A **WEB** row is a website. If the file link is missing, check its target using Ctrl+L and confirm it is a link in the current page.
+
+## Try the LectureLab notebook
+
+Extract the plugin ZIP and the optional demo ZIP into separate locations. Upgrade the plugin using the Windows instructions below. Open **LectureLab/notebook.zim** in Zim. The notebook includes a three-slide PowerPoint, a PDF, a PNG, a CSV, web links and a deliberately missing file. The **Web examples** page has an illustrated lesson about photodiodes and image sensors.
+
+1. Hover over **Jump to slide 2**. Click **Preview this file** for a trusted presentation. Use ‹ and › to move between slides. The original deck stays unchanged.
+2. Hover over **ZimTeaching on GitHub**. Click **Fetch preview** to read the page excerpt. Nothing is downloaded by hovering alone. The header arrow opens the website in a browser.
+3. Choose **Tools → Prepare presentation…** on the source page. Tick the deck links and any website you want to contact, then choose **Prepare selected**. The report lists each result. A missing PDF in this demo is intentional.
+4. Keep Zim open, start ZimSlides and hover over those same links. The editor and presentation share the notebook's session cache. Re-run preparation after restarting Zim.
+
+### PowerPoint
+
+Use Ctrl+L to link a local file such as `./photons.pptx` or `./photons.pptx#slide=2`. Downloads links such as `~/Downloads/lecture.pptx#slide=24` work too. The suffix selects a one-based slide number in HoverEdit. Use the popup's Open button to launch the original without the suffix. Previewing a deck enables other slide links to that file in the same notebook session.
+
+- Full visual previews require LibreOffice with Impress and the two Poppler utilities described below. Install LibreOffice from [the project's download page](https://www.libreoffice.org/download/download-libreoffice/). Restart Zim completely after installation. HoverEdit checks standard Windows LibreOffice installation folders and PATH. Microsoft PowerPoint by itself does not provide this converter.
+- On first use, HoverEdit examines the PPTX, converts a temporary copy with a separate LibreOffice profile and uses Poppler to render the selected slide. This can take several seconds. There are no transitions, animations or video playback. Fonts, equations and layouts can differ. Use a PDF exported from PowerPoint when precise layout matters.
+- If the converter or renderer is unavailable, the viewer tries to show slide text. Decks with hidden slides, linked media or embedded objects can also fall back to text. Encrypted files and legacy PPT are unsupported. Large, damaged or unusually structured decks can be refused. Limits include 128 MiB input, 320 MiB uncompressed, 1,000 slides and 64 MiB converted PDF.
+- Select only files you trust. Conversion uses local programs with your user account. The separate profile does not sandbox LibreOffice. Temporary PDFs are outside the notebook and normally removed when the session is released. An interrupted process can leave temporary files.
+
+### Web cards
+
+Use HTTP or HTTPS links to public websites. Fetching sends the link including its query to the destination and may request up to three JPEG or PNG images (1.5 MiB each) from the same origin. On Wikipedia only, thumbnails may also come from thumb.wikimedia.org or upload.wikimedia.org over HTTPS. Failed or oversized images are skipped. No browser cookies or JavaScript are used. Standard ports only. A configured proxy may handle DNS and network access. Other domains, sign-in walls and dynamic pages can prevent a preview. Use **Open in browser** for the original page. Web previews need curl (on Windows, the system curl.exe). Disable web cards separately in HoverEdit preferences.
+
+### Preparation and privacy
+
+Preparation checks direct links on the entire current page, including notes outside slide markers. It checks page existence, not individual anchors. It does not recursively crawl linked pages or verify unchecked links. Select the exact slides and PDF pages needed in class. Web, Downloads and PowerPoint entries start unchecked. Selecting them explicitly authorises fetching or local loading. Stopping prevents further queued jobs. A request or conversion already running may finish.
+
+Web cards are kept in memory per open notebook (up to 64 cards and 32 MiB of decoded web images). Prepared page images are compressed in memory with bounded caches (up to 80 entries or 64 MiB per file worker). Old entries may be evicted. Original local files must remain available. Reload an attachment after changing it. The refresh button on a web card makes a fresh request. The cache is temporary and is not included in the notebook.
+
+## Downloads links in 0.10.1
+
+Hover over a link such as `~\Downloads\paper.pdf` or `~/Downloads/paper.pdf#page=2` and click **Preview this file** once. Later hovers in that notebook, including ZimSlides, use that approval until you quit Zim or disable HoverEdit. Approvals are specific to the file path. Links inside the notebook work as before. Other home folders and network paths remain excluded.
+
+If the PDF tools are missing from the environment Zim inherited, HoverEdit also checks standard WinGet installation folders. Windows needs testing.
+
+## File previews
+
+Hover over a **local attachment link** in a page, a page preview or a ZimSlides presentation. Use **Pin** to keep it visible, drag the bottom-right grip to resize, and use **−** and **+** to zoom. The middle button resets the zoom. The circular arrow reloads from disk. The arrow in the title bar opens the original in its associated application. **Esc** closes the preview.
+
+Use Zim's link dialog (Ctrl+L) and put a path such as `./plot.png` in the link field. A bare name like `plot.png` is a page name in Zim. Link the file as text to test this feature. An image embedded directly in the page is a different object.
+
+| Example link target | Preview |
+|---|---|
+| `./plot.png`, `./photo.jpg` | PNG, JPG/JPEG, BMP and first frame of a GIF. Fit to window by default. |
+| `./report.html` | Static text, headings, lists, simple tables and up to four local raster images. Scripts, frames, stylesheets and remote images are ignored. Dynamic charts require the original browser. |
+| `./measurements.csv` | Aligned columns for CSV, semicolon-separated files and TSV. First row treated as headings. Up to 150 rows, 20 columns, 96 characters per cell. |
+| `./notes.txt`, `./model.md` | Plain text and Markdown source. Up to 128 KiB. UTF-8, BOM-marked UTF-16 or Windows-1252 fallback. |
+| `./lesson.pdf#page=2` | Open the preview at page 2. Use ‹ and › to turn pages and scroll to read a tall page. Omit the fragment for page 1. The popup Open button opens the original file. Zim's ordinary link click may treat the page suffix as part of the filename. |
+
+**PDF support** uses Poppler's `pdfinfo` and `pdftoppm` command-line tools. They are optional and are not included. On Windows, check with `where.exe pdfinfo` and `where.exe pdftoppm`. Install both tools from a trusted source and include their bin directory on PATH, or keep the complete Poppler installation with both executables under `%LOCALAPPDATA%\Programs\poppler\Library\bin`. Quit Zim including the tray process and restart it. Without Poppler, use the popup's Open button. An installed desktop PDF viewer alone does not provide these two tools.
+
+**Test notebook** — Extract the separate demo ZIP outside the plugins directory. Open `LectureLab/notebook.zim` in Zim. Try the file links on Home and the Wikipedia links on Web examples. With ZimSlides 0.4.2 enabled, start a presentation from Home and hover over the same links.
+
+**Scope** — Local notebook attachments and approved files in the local Downloads folder are eligible. No automatic URL fetching. Previewing files does not edit them. Open originals only if you trust them, especially HTML files. Image limits are 12 MiB and 16 megapixels. The display copy is downsampled to at most 2400 pixels on the longest side. PDFs up to 64 MiB use a page bitmap up to 1800 pixels. Results are cached in memory. Disable file previews separately in HoverEdit preferences. Existing page hover and inline features remain available.
 
 ## Keeping excerpts aligned
 
@@ -78,8 +152,8 @@ Open **HeadingDemo/notebook.zim** and follow **Stable blocks**. Rename *Exposure
 
 1. Save your notes. In **Preferences → Plugins**, open the plugins folder. Quit Zim completely, including the tray process.
 2. Back up **hoveredit** outside the plugins folder. Leave your working **zimfold** 0.6.0 folder in place.
-3. Extract **HoverEdit-0.9.5-plugin-only.zip**. Copy the whole **hoveredit** folder into the plugins directory. Check for `plugins\hoveredit\__init__.py`, with `icons.py`, `draftinsert.py`, `attachments.py`, `revision.py`, `inlineedit.py`, `blocks.py`, `mark.py`, `inline.py`, `excerpt.py`, `media.py` and `picker.py` alongside it.
-4. Restart Zim and enable HoverEdit 0.9.5. ZimFold 0.6.0 is optional. If upgrading, no preference reset or notebook conversion is required.
+3. Extract **HoverEdit-0.11.3-plugin-only.zip**. Copy the whole **hoveredit** folder into the plugins directory. Check for `plugins\hoveredit\__init__.py`, with `filedata.py`, `fileview.py`, `icons.py`, `draftinsert.py`, `attachments.py`, `revision.py`, `inlineedit.py`, `blocks.py`, `mark.py`, `inline.py`, `excerpt.py`, `media.py` and `picker.py` alongside it.
+4. Restart Zim and enable HoverEdit 0.11.3. ZimFold 0.6.0 is optional. If upgrading, no preference reset or notebook conversion is required.
 
 ## Put a live excerpt into a note
 
@@ -139,7 +213,7 @@ Example output is `[[Noise Physics#shot-noise|Shot noise]]`. Zim chooses the pat
 
 ## Folding in HoverEdit popups
 
-Enable both ZimFold 0.6.0 and HoverEdit 0.9.5. Hover over a page link. Blue buttons beside headings and parent list items work in the first popup and in nested popups. Clicking an arrow gives that editor focus. Hovering alone leaves keyboard focus where it was.
+Enable both ZimFold 0.6.0 and HoverEdit 0.11.3. Hover over a page link. Blue buttons beside headings and parent list items work in the first popup and in nested popups. Clicking an arrow gives that editor focus. Hovering alone leaves keyboard focus where it was.
 
 - Click in the popup before using keyboard commands. Ctrl+Shift+Space toggles the current branch, Ctrl+Shift+F7 collapses everything and Ctrl+Shift+F8 expands everything. Zim's customized folding shortcuts apply too.
 - Hover over a link inside the popup to nest a second preview. Hold Ctrl while hovering to follow the link in place. Use your Zim Back shortcut to return. Press Esc to close one level or Shift+Esc to close the chain.

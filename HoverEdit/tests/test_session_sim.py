@@ -159,7 +159,7 @@ class TestDiscoveryAndHover(SimBase):
 	def test_plugin_metadata_and_preferences(self):
 		info = self.plugin.plugin_info
 		self.assertEqual(info['name'], 'HoverEdit')
-		self.assertIn('0.9.5', info['description'])
+		self.assertIn('0.11.3', info['description'])
 		self.assertEqual(self.plugin.preferences['hover_delay_ms'], 400)
 		self.assertEqual(self.plugin.extension_classes, [self.mod.HoverEditPageViewExtension])
 
@@ -179,7 +179,7 @@ class TestDiscoveryAndHover(SimBase):
 		self.assertEqual(self.preview.__zim_extension_objects__, [])
 
 	def test_external_links_ignored(self):
-		for href in ('https://zim-wiki.org', 'mailto:a@b.org', 'file:///tmp/x', './notes.pdf', 'wp?Fano'):
+		for href in ('ftp://example.org', 'mailto:a@b.org', 'file:///tmp/x', './notes.exe', 'wp?Fano'):
 			self.hover(href, ms=1000)
 		self.assertIsNone(self.popup)
 		self.assertEqual(self.clock.pending, 0)

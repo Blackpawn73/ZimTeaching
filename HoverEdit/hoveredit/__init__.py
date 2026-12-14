@@ -37,7 +37,7 @@ import builtins
 _ = getattr(builtins, '_', None) or (lambda text: text) # Zim installs gettext '_'
 
 
-__version__ = '0.9.5'
+__version__ = '0.11.3'
 
 logger = logging.getLogger('zim.plugins.hoveredit')
 
@@ -48,7 +48,7 @@ class HoverEditPlugin(PluginClass):
 		'name': _('HoverEdit'), # T: plugin name
 		'description': _(
 			'Hover over a link to another page to show that page in a '
-			'floating editor next to the link. Click into it to edit the '
+			'floating editor next to the link. Preview files, slides and web cards. Use Tools → Prepare presentation before a lecture. Click into it to edit the '
 			'linked page in place. Start a missing page by typing. Insert links, images and enabled objects inside previews. '
 			'Ctrl+hover inside a preview to follow a link in place. Use Back and Forward within it. Use Insert → Mark Stable Block for persistent references. Use Ctrl+Shift+H to search pages, headings and blocks, then Ctrl+Enter to show an excerpt inline. Click Edit on an excerpt to draft changes and Ctrl+S to save the source. Enable ZimFold 0.6 for section previews. Changes use '
 			"Zim's normal saving. Esc closes one level. Shift+Esc closes all.\n\n"
@@ -62,6 +62,10 @@ class HoverEditPlugin(PluginClass):
 	def __init__(self):
 		PluginClass.__init__(self)
 		self._sessions = weakref.WeakSet()
+		# A consent applies to one linked file in one notebook, never stored on disk.
+		self._download_grants = weakref.WeakKeyDictionary()
+		self._preview_caches = weakref.WeakKeyDictionary()
+		self._trusted_decks = weakref.WeakKeyDictionary()
 		self._active = None # weakref to the session with an open popup
 
 	# -- coordination between windows (one active chain per plugin)
@@ -153,6 +157,12 @@ class HoverEditPageViewExtension(PageViewExtension):
 			return node.insert_action('hoveredit_insert_link', node.target)
 		pv = session.host
 		return choose_link(pv, lambda: self.session is session and not session._shutdown)
+
+	@action(_('Prepare presentation…'), menuhints='tools:readonly')
+	def hoveredit_prepare(self):
+		if self.session and not self.session._shutdown:
+			from .prepare import show_prepare
+			return show_prepare(self.session)
 
 	def teardown(self):
 		# Called when the plugin is disabled: save first, rescue if needed

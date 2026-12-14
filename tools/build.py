@@ -74,6 +74,10 @@ def main():
             if file.suffix not in {'.png','.tex','.txt','.zim'}:
                 raise ValueError('Unexpected demo asset '+str(rel))
             demos[f'{demo}/{rel.as_posix()}']=file
+    # Only the reviewed, offline lesson assets belong in the download.
+    for rel in ('notebook.zim', 'Home.txt', 'Web examples.txt', 'Home/photons.pptx',
+                'Home/counts.csv', 'Home/lesson.pdf', 'Home/noise.png'):
+        demos['LectureLab/'+rel] = ROOT/'HoverEdit'/'LectureLab'/rel
     files.append(package('ZimTeachingPlugins-'+release,combined))
     files.append(package('ZimTeachingDemos-'+release,demos))
     checks = ''.join(hashlib.sha256(p.read_bytes()).hexdigest()+'  '+p.name+chr(10) for p in files)

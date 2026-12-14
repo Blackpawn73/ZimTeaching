@@ -23,6 +23,8 @@ DEFAULTS = {
 	'max_depth': 4,
 	'wrap_history': True,
 	'enable_previews': True,
+	'attachment_previews': True,
+	'web_cards': True,
 	'hover_delay_ms': 400,
 	'dismiss_delay_ms': 500,
 	'window_width': 600,
@@ -45,6 +47,8 @@ RANGES = {
 PLUGIN_PREFERENCES = (
 	('wrap_history', 'bool', _('Wrap Back and Forward at the ends of popup history'), DEFAULTS['wrap_history']),
 	('max_depth', 'int', _('Maximum preview levels'), DEFAULTS['max_depth'], RANGES['max_depth']),
+	('web_cards', 'bool', _('Show web link cards (fetch only on request)'), DEFAULTS['web_cards']),
+	('attachment_previews', 'bool', _('Preview local file attachments on hover'), DEFAULTS['attachment_previews']),
 	('enable_previews', 'bool', _('Enable hover previews'), DEFAULTS['enable_previews']),
 		# T: plugin preference
 	('hover_delay_ms', 'int', _('Hover delay (ms)'), DEFAULTS['hover_delay_ms'], RANGES['hover_delay_ms']),
@@ -64,7 +68,7 @@ PLUGIN_PREFERENCES = (
 
 Settings = namedtuple('Settings', (
 	'enable_previews', 'hover_delay_ms', 'dismiss_delay_ms',
-	'window_width', 'window_height', 'require_ctrl', 'enable_editing', 'max_depth', 'wrap_history',
+	'window_width', 'window_height', 'require_ctrl', 'enable_editing', 'max_depth', 'wrap_history', 'attachment_previews', 'web_cards',
 ))
 
 

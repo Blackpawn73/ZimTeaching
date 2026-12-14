@@ -2,17 +2,17 @@ import os,sys,shutil,zipfile
 from pathlib import Path
 sys.modules['uuid'] = None
 here=Path.cwd()
-root=here.parent
+root=here.parent/'dist'
 profile=Path(os.environ['USER_PROFILE_TEST'])
 plugins=profile/'xdg_data_home'/'zim'/'plugins'
 plugins.mkdir(exist_ok=True,parents=True)
 version=sys.argv[1]
-if version=='0.9.4':
+if version=='0.9.5':
     shutil.copytree('HeadingDemo',profile/'book')
-    shutil.copytree(root/'ZimFold-0.6.0'/'zimfold',plugins/'zimfold')
-    archive=root/'HoverEdit-0.9.4-plugin-only.zip'
-else:
+    shutil.copytree(Path(os.environ['ZIMFOLD_SOURCE']),plugins/'zimfold')
     archive=root/'HoverEdit-0.9.5-plugin-only.zip'
+else:
+    archive=root/'HoverEdit-0.11.3-plugin-only.zip'
     shutil.move(plugins/'hoveredit',profile/'backup')
 with zipfile.ZipFile(archive) as z:
     assert all(f.startswith('hoveredit/') and '..' not in Path(f).parts for f in z.namelist())
@@ -51,20 +51,20 @@ assert he.__version__==version
 s=find_extension(w.pageview,he.HoverEditPageViewExtension).session
 pref=s.plugin.preferences
 assert len(s.inline.cards)==2 and not w.pageview.textview.get_buffer().get_modified()
-if version=='0.9.4':
+if version=='0.9.5':
     pref['hover_delay_ms']=650
     pump(200)
-    print('PASS  0.9.4 loaded in a fresh profile with ZimFold and a custom delay')
+    print('PASS  0.9.5 loaded in a fresh profile with ZimFold and a custom delay')
 else:
     assert pref['hover_delay_ms']==650,pref['hover_delay_ms']
     assert all(c.get_mapped() and c.images[0] for c in s.inline.cards.values())
-    print('PASS  0.9.5 ZIP upgrade retained delay and ZimFold, rendered existing references and attachments')
+    print('PASS  0.11.3 ZIP upgrade retained delay and ZimFold, rendered existing references and attachments')
     w.open_page(ZPath('Stable blocks'))
     pump(850)
     texts = [card.body.get_text().strip() for card in s.inline.cards.values()]
     assert len(texts)==3 and 'shot-noise-limited' in texts[0] and '3 electrons' in texts[1] and texts[2].startswith('• Acquire'), texts
     assert 'outside' not in texts[1] and 'Estimate' not in texts[2]
-    print('PASS  Installed 0.9.5 resolves the included stable heading, paragraph and list item')
+    print('PASS  Installed 0.11.3 resolves the included stable heading, paragraph and list item')
     card = list(s.inline.cards.values())[1]
     assert card.edit_button.get_mapped()
     card.begin_edit()

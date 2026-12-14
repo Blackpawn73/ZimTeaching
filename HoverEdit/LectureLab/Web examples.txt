@@ -1,0 +1,20 @@
+Content-Type: text/x-zim-wiki
+Wiki-Format: zim 0.6
+
+====== Web examples ======
+Hover over a link and choose Fetch preview to contact Wikipedia and Wikimedia. Browse the pictures with the arrows. Click a picture to enlarge it.
+
+BEGIN SLIDE: How does a camera count light?
+A photon can generate charge in a semiconductor. How does that charge become an image?
+
+[[https://en.wikipedia.org/wiki/Photodiode|Photodiode]]    [[https://en.wikipedia.org/wiki/Image_sensor|Image sensor]]
+
+PAUSE
+If the mean count increases from 100 to 400, what happens to the relative shot noise?
+END SLIDE
+
+BEGIN SLIDE: Wave or particle?
+[[https://en.wikipedia.org/wiki/Quantum_mechanics|Quantum mechanics]]
+
+Look for the double-slit experiment among the illustrations. The pictures may change as the article evolves.
+END SLIDE

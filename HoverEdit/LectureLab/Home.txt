@@ -1,0 +1,26 @@
+Content-Type: text/x-zim-wiki
+Wiki-Format: zim 0.6
+
+====== Lecture lab ======
+Choose Tools → Prepare presentation. Select the trusted example deck and optionally the project website. The missing PDF below is intentional.
+
+BEGIN SLIDE: Photon counting
+A pixel collects 100 electrons on average. How much shot noise do you expect?
+
+[[./photons.pptx|PowerPoint exercise]]      [[./photons.pptx#slide=2|Jump to slide 2]]
+
+[[./lesson.pdf#page=2|Answer in PDF]]      [[./noise.png|Noise curve]]      [[./counts.csv|Measurements]]
+
+[[https://github.com/Blackpawn73/ZimTeaching|ZimTeaching on GitHub]]
+END SLIDE
+
+BEGIN SLIDE: Signal to noise
+What happens if the light level increases by a factor of four?
+
+[[./photons.pptx#slide=3|Show slide 3]]
+END SLIDE
+
+===== Test the preflight report =====
+[[./missing.pdf|Intentionally missing PDF]]
+
+For a separate lesson with illustrated Wikipedia links, open Web examples from the page index.

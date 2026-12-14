@@ -22,7 +22,7 @@ from zim.gui.widgets import strip_boolean_result
 from .controller import HoverController, EDITING, PREVIEW, CLOSING, HOVER_PENDING
 from .prefs import read_settings
 from .resolver import (
-	href_from_link, is_page_link, resolve_target, source_size, has_loaded_buffer,
+	href_from_link, is_page_link, resolve_target, attachment_link, web_link, source_size, has_loaded_buffer,
 	KIND_PAGE, KIND_MISSING,
 )
 from .popup import PreviewPopup
@@ -109,6 +109,7 @@ class HoverSession(ConnectorMixin):
 		self.notebook = host.notebook
 		self.navigation = navigation
 		self.window = host.get_toplevel()
+		self.attachment = None
 		self.popup = None
 		self.editor = PageEditor(self.notebook, navigation)
 		self.target = None
@@ -343,7 +344,12 @@ class HoverSession(ConnectorMixin):
 
 		if not self._close_children():
 			return False
-		target = resolve_target(self.notebook, source, href)
+		url = web_link(href)
+		file_link = attachment_link(href)
+		if ((file_link and not self.settings().attachment_previews)
+				or (url and not self.settings().web_cards)):
+			return False
+		target = None if (file_link or url) else resolve_target(self.notebook, source, href)
 		popup = self._ensure_popup()
 		for parent in self.ancestors():
 			parent.controller.popup_enter()
@@ -356,12 +362,39 @@ class HoverSession(ConnectorMixin):
 			self.editor.detach()
 
 		self.history.clear()
-		if target.path is not None:
-			self.history.visit(target.path.name, target.anchor)
-		self._display(target)
+		self._clear_attachment()
+		if url:
+			from .webview import WebCard
+			self.target = self._cycle = None
+			self._draft = False
+			self.attachment = WebCard(popup, url)
+			popup.set_history(self.history, False)
+		elif file_link:
+			self.target = self._cycle = None
+			self._draft = False
+			try:
+				from .fileview import AttachmentView
+				folder = self.notebook.get_attachments_dir(source)
+				self.attachment = AttachmentView(popup, self.notebook.folder.path,
+					folder.path if folder else None, file_link)
+			except Exception as exc:
+				logger.exception('HoverEdit could not start a file preview')
+				popup.set_title(_('Attachment preview'), file_link[1].upper())
+				detail = getattr(exc,'name',None) or type(exc).__name__
+				popup.show_placeholder(_('Could not start the file preview (%s). Check Tools → Prepare presentation.') % detail)
+			popup.set_history(self.history, False)
+		else:
+			if target.path is not None:
+				self.history.visit(target.path.name, target.anchor)
+			self._display(target)
 		settings = self.settings()
 		popup.present(self._pointer_rect(), settings.window_width, settings.window_height)
 		return True
+
+	def _clear_attachment(self):
+		if self.attachment:
+			preview, self.attachment = self.attachment, None
+			preview.close()
 
 	def _display(self, target):
 		popup = self.popup
@@ -520,6 +553,8 @@ class HoverSession(ConnectorMixin):
 		return None
 
 	def _status_text(self):
+		if self.attachment:
+			return self.attachment.status
 		state = self.controller.state
 		if self.editor.anchor_note == 'section-snapshot':
 			return _('Read-only snapshot. Reopen to refresh.')
@@ -560,6 +595,7 @@ class HoverSession(ConnectorMixin):
 				self.root._changing_focus = False
 		if popup is not None:
 			popup.hide()
+		self._clear_attachment()
 		self.editor.detach()
 		self._release_menu()
 		self.target = None
@@ -728,6 +764,9 @@ class HoverSession(ConnectorMixin):
 			return None
 
 	def open_clicked(self):
+		if self.attachment:
+			self.attachment.open_file()
+			return
 		target = self.target
 		if target is None or target.path is None:
 			return
@@ -778,13 +817,16 @@ class HoverSession(ConnectorMixin):
 		self._recheck_href = None
 		self._cancel_follow()
 		href = href_from_link(link)
-		if (not is_page_link(href) or self._protected() or not self.settings().enable_previews
+		settings = self.settings()
+		file_link = ((settings.attachment_previews and attachment_link(href))
+			or (settings.web_cards and web_link(href)))
+		if ((not file_link and not is_page_link(href)) or self._protected() or not self.settings().enable_previews
 				or (self.parent and self.parent._switching)):
 			return
 		ctrl, buttons = self._modifier_state()
 		buttons = buttons or self._buttons_down
 		state = int(_event_state(Gtk.get_current_event()) or 0)
-		if self.parent and ctrl and not buttons and not (state & int(Gdk.ModifierType.SHIFT_MASK)):
+		if self.parent and not file_link and ctrl and not buttons and not (state & int(Gdk.ModifierType.SHIFT_MASK)):
 			self._start_follow(href)
 		elif self._allowed():
 			self.controller.link_enter(href, ctrl=ctrl, buttons=buttons)
@@ -865,7 +907,8 @@ class HoverSession(ConnectorMixin):
 			if node.child:
 				node.child._cancel_follow()
 			node.popup.set_history(node.history, settings.wrap_history)
-			if node.depth > settings.max_depth:
+			enabled = settings.web_cards if getattr(node.attachment,'web',False) else settings.attachment_previews
+			if node.depth > settings.max_depth or (node.attachment and not enabled):
 				node.controller.request_close()
 				return
 			if node.editor.page is not None:
@@ -1000,7 +1043,7 @@ class HoverSession(ConnectorMixin):
 					child._cancel_follow()
 				elif not int(event.state) & int(Gdk.ModifierType.SHIFT_MASK):
 					href = child.controller.candidate
-					if href and not child.is_visible() and child._follow_id is None and child.pointer_over_link(href):
+					if href and not attachment_link(href) and not web_link(href) and not child.is_visible() and child._follow_id is None and child.pointer_over_link(href):
 						child._start_follow(href)
 		if getattr(window, '_hoveredit_detached', False) and window.get_focus() is self.host.textview:
 			if self._detached_key(self.host, event):
@@ -1097,6 +1140,9 @@ class HoverSession(ConnectorMixin):
 		except Exception:
 			logger.exception('HoverEdit: error during shutdown')
 		self._shutdown = True
+		if getattr(self, '_prepare_dialog', None) is not None:
+			self._prepare_dialog.destroy()
+		self._clear_attachment()
 		if self.inline is not None:
 			self.inline.close()
 			self.inline = None
