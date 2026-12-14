@@ -4,7 +4,9 @@ Turn a Zim Desktop Wiki notebook into an interactive lecture. Start with a quest
 
 **[Download the beta](https://github.com/Blackpawn73/ZimTeaching/releases) · [Installation](#installation) · [Try a lesson](#try-a-lesson) · [Report a problem](https://github.com/Blackpawn73/ZimTeaching/issues)**
 
-![Two simulated images at different exposures above a discussion of relative shot noise](docs/compare.png)
+[<img src="docs/ZimTeaching-demo.gif" alt="ZimTeaching demo showing a Zim note becoming a slide, nested previews, a folded derivation and the answer to a shot-noise question" width="640">](docs/ZimTeaching-demo.gif)
+
+[Open the 50-second demo](docs/ZimTeaching-demo.gif) · [View a still image](docs/compare.png)
 
 | Plugin | Version | What it does |
 |---|---|---|
